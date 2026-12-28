@@ -16,10 +16,10 @@
     background:var(--paper); color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     -webkit-font-smoothing:antialiased;
-    padding:40px 20px 56px;
+    padding:40px 18px 56px;
   }
-  .wrap{max-width:560px;margin:0 auto}
-  header{text-align:center;margin-bottom:34px}
+  .wrap{max-width:600px;margin:0 auto}
+  header{text-align:center;margin-bottom:32px}
   .kicker{
     font-size:11px;letter-spacing:.22em;text-transform:uppercase;
     color:var(--muted);margin:0 0 10px
@@ -34,36 +34,49 @@
 
   .book{
     position:relative;background:var(--card);border:1px solid var(--line);
-    border-radius:14px;padding:20px 20px 18px 26px;margin:0 0 14px;
-    box-shadow:0 1px 2px rgba(20,20,25,.04);overflow:hidden
+    border-radius:14px;padding:16px 16px 16px 22px;margin:0 0 14px;
+    box-shadow:0 1px 2px rgba(20,20,25,.04);overflow:hidden;
+    display:flex;gap:15px;align-items:flex-start
   }
   .book::before{
-    content:"";position:absolute;left:0;top:0;bottom:0;width:7px;
+    content:"";position:absolute;left:0;top:0;bottom:0;width:6px;
     background:var(--spine,#1f3b73)
   }
+  .cover{
+    flex:0 0 auto;width:92px;aspect-ratio:2/3;height:auto;
+    object-fit:cover;border-radius:5px;display:block;
+    box-shadow:0 3px 10px rgba(20,20,25,.16);background:#e9e5de
+  }
+  .body{flex:1 1 auto;min-width:0}
   .format{
-    display:inline-block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    display:inline-block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;
     color:var(--muted);border:1px solid var(--line);border-radius:999px;
-    padding:4px 9px;margin-bottom:12px
+    padding:3px 8px;margin-bottom:9px
   }
   .title{
     font-family:Georgia,"Times New Roman",serif;
-    font-size:23px;line-height:1.22;margin:0 0 6px;font-weight:600
+    font-size:20px;line-height:1.2;margin:0 0 5px;font-weight:600
   }
-  .tagline{font-size:14.5px;line-height:1.45;color:var(--muted);margin:0 0 16px}
+  .tagline{font-size:13.5px;line-height:1.4;color:var(--muted);margin:0 0 13px}
   .btn{
     display:block;text-align:center;text-decoration:none;
-    background:var(--ink);color:#fff;border-radius:9px;
-    padding:12px 14px;font-size:14.5px;font-weight:600;letter-spacing:.01em
+    background:var(--ink);color:#fff;border-radius:8px;
+    padding:11px 12px;font-size:14px;font-weight:600;letter-spacing:.01em
   }
   .btn:active{opacity:.85}
 
   footer{margin-top:30px;text-align:center}
   .note{font-size:12.5px;line-height:1.6;color:var(--muted);margin:0}
   .sig{font-family:Georgia,"Times New Roman",serif;font-size:14px;color:var(--ink);margin:18px 0 0;opacity:.75}
+
   @media (min-width:520px){
+    body{padding:52px 20px 64px}
     h1{font-size:44px}
-    .book{padding:24px 24px 20px 30px}
+    .book{padding:20px 20px 20px 28px;gap:20px}
+    .cover{width:108px}
+    .title{font-size:23px}
+    .tagline{font-size:14.5px}
+    .format{margin-bottom:11px}
   }
 </style>
 </head>
@@ -78,29 +91,40 @@
 
   <main>
 
-    <!-- TO ADD A NEW BOOK: copy one whole <article class="book"> block below,
-         put it at the top of this list, and change the text, the colour,
-         and the 10-character ASIN in the link (the two /dp/ links). -->
+    <!-- TO ADD A NEW BOOK:
+         1. upload the cover image to this repo as cover-<ASIN>.jpg
+         2. copy one whole <article class="book"> block, put it at the top of
+            this list, and change the colour, the text and the ASIN
+            (the image path and both /dp/ links). -->
 
     <article class="book" style="--spine:#8a6a3f">
-      <span class="format">Paperback</span>
-      <h2 class="title">The Proof Page</h2>
-      <p class="tagline">A 90-Day Manifestation Journal</p>
-      <a class="btn" href="https://www.amazon.com/dp/B0HY25TJ86" data-asin="B0HY25TJ86" rel="noopener">Buy on Amazon</a>
+      <img class="cover" src="cover-B0HY25TJ86.jpg" alt="The Proof Page — cover" width="334" height="500" loading="lazy">
+      <div class="body">
+        <span class="format">Paperback</span>
+        <h2 class="title">The Proof Page</h2>
+        <p class="tagline">A 90-Day Manifestation Journal</p>
+        <a class="btn" href="https://www.amazon.com/dp/B0HY25TJ86" data-asin="B0HY25TJ86" rel="noopener">Buy on Amazon</a>
+      </div>
     </article>
 
     <article class="book" style="--spine:#2f6b5f">
-      <span class="format">Paperback</span>
-      <h2 class="title">The Day, Twice</h2>
-      <p class="tagline">A Morning and Evening Journal</p>
-      <a class="btn" href="https://www.amazon.com/dp/B0HY3DWRN9" data-asin="B0HY3DWRN9" rel="noopener">Buy on Amazon</a>
+      <img class="cover" src="cover-B0HY3DWRN9.jpg" alt="The Day, Twice — cover" width="334" height="500" loading="lazy">
+      <div class="body">
+        <span class="format">Paperback</span>
+        <h2 class="title">The Day, Twice</h2>
+        <p class="tagline">A Morning and Evening Journal</p>
+        <a class="btn" href="https://www.amazon.com/dp/B0HY3DWRN9" data-asin="B0HY3DWRN9" rel="noopener">Buy on Amazon</a>
+      </div>
     </article>
 
     <article class="book" style="--spine:#1f3b73">
-      <span class="format">Kindle eBook</span>
-      <h2 class="title">Trade Smart, Not Alone</h2>
-      <p class="tagline">Using the market's own tools instead of trading against it alone</p>
-      <a class="btn" href="https://www.amazon.com/dp/B0HNCB1QSB" data-asin="B0HNCB1QSB" rel="noopener">Buy on Amazon</a>
+      <img class="cover" src="cover-B0HNCB1QSB.jpg" alt="Trade Smart, Not Alone — cover" width="313" height="500" loading="lazy">
+      <div class="body">
+        <span class="format">Kindle eBook</span>
+        <h2 class="title">Trade Smart, Not Alone</h2>
+        <p class="tagline">Using the market's own tools instead of trading against it alone</p>
+        <a class="btn" href="https://www.amazon.com/dp/B0HNCB1QSB" data-asin="B0HNCB1QSB" rel="noopener">Buy on Amazon</a>
+      </div>
     </article>
 
   </main>
