@@ -64,6 +64,8 @@
     padding:11px 12px;font-size:14px;font-weight:600;letter-spacing:.01em
   }
   .btn:active{opacity:.85}
+  .alt{font-size:12px;color:var(--muted);margin:8px 0 0;text-align:center}
+  .alt a{color:var(--muted)}
 
   footer{margin-top:30px;text-align:center}
   .note{font-size:12.5px;line-height:1.6;color:var(--muted);margin:0}
@@ -95,7 +97,7 @@
          1. upload the cover image to this repo as cover-<ASIN>.jpg
          2. copy one whole <article class="book"> block, put it at the top of
             this list, and change the colour, the text and the ASIN
-            (the image path and both /dp/ links). -->
+            (the image path and the /dp/ link). -->
 
     <article class="book" style="--spine:#8a6a3f">
       <img class="cover" src="cover-B0HY25TJ86.jpg" alt="The Proof Page — cover" width="334" height="500" loading="lazy">
@@ -103,7 +105,7 @@
         <span class="format">Paperback</span>
         <h2 class="title">The Proof Page</h2>
         <p class="tagline">A 90-Day Manifestation Journal</p>
-        <a class="btn" href="https://www.amazon.com/dp/B0HY25TJ86" data-asin="B0HY25TJ86" rel="noopener">Buy on Amazon</a>
+        <a class="btn" href="https://www.amazon.com/dp/B0HY25TJ86" target="_blank" rel="noopener">Buy on Amazon</a>
       </div>
     </article>
 
@@ -113,7 +115,7 @@
         <span class="format">Paperback</span>
         <h2 class="title">The Day, Twice</h2>
         <p class="tagline">A Morning and Evening Journal</p>
-        <a class="btn" href="https://www.amazon.com/dp/B0HY3DWRN9" data-asin="B0HY3DWRN9" rel="noopener">Buy on Amazon</a>
+        <a class="btn" href="https://www.amazon.com/dp/B0HY3DWRN9" target="_blank" rel="noopener">Buy on Amazon</a>
       </div>
     </article>
 
@@ -123,33 +125,17 @@
         <span class="format">Kindle eBook</span>
         <h2 class="title">Trade Smart, Not Alone</h2>
         <p class="tagline">Using the market's own tools instead of trading against it alone</p>
-        <a class="btn" href="https://www.amazon.com/dp/B0HNCB1QSB" data-asin="B0HNCB1QSB" rel="noopener">Buy on Amazon</a>
+        <a class="btn" href="https://www.amazon.com/dp/B0HNCB1QSB" target="_blank" rel="noopener">Buy on Amazon</a>
+        <p class="alt">Also on <a href="https://www.amazon.in/dp/B0HNCB1QSB" target="_blank" rel="noopener">amazon.in</a></p>
       </div>
     </article>
 
   </main>
 
   <footer>
-    <p class="note">Buttons open Amazon — amazon.in in India, amazon.com elsewhere.</p>
+    <p class="note">Buttons open the book's Amazon page.</p>
     <p class="sig">Future Time</p>
   </footer>
 </div>
-
-<script>
-/* Visitors in India get amazon.in; everyone else amazon.com. */
-(function(){
-  var inIndia = false;
-  try{
-    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-    inIndia = /Asia\/(Kolkata|Calcutta)/i.test(tz) || /-IN$/i.test(lang);
-  }catch(e){}
-  if(!inIndia) return;
-  var links = document.querySelectorAll("a.btn[data-asin]");
-  for(var i=0;i<links.length;i++){
-    links[i].href = "https://www.amazon.in/dp/" + links[i].getAttribute("data-asin");
-  }
-})();
-</script>
 </body>
 </html>
