@@ -8,7 +8,7 @@
 <style>
   :root{
     --ink:#17181a; --muted:#5f6470; --paper:#f7f5f1; --card:#ffffff;
-    --line:#e5e1da; --accent:#1f3b73;
+    --line:#e5e1da;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -35,8 +35,7 @@
   .book{
     position:relative;background:var(--card);border:1px solid var(--line);
     border-radius:14px;padding:20px 20px 18px 26px;margin:0 0 14px;
-    box-shadow:0 1px 2px rgba(20,20,25,.04);
-    overflow:hidden;
+    box-shadow:0 1px 2px rgba(20,20,25,.04);overflow:hidden
   }
   .book::before{
     content:"";position:absolute;left:0;top:0;bottom:0;width:7px;
@@ -61,10 +60,7 @@
 
   footer{margin-top:30px;text-align:center}
   .note{font-size:12.5px;line-height:1.6;color:var(--muted);margin:0}
-  .sig{
-    font-family:Georgia,"Times New Roman",serif;font-size:14px;
-    color:var(--ink);margin:18px 0 0;opacity:.75
-  }
+  .sig{font-family:Georgia,"Times New Roman",serif;font-size:14px;color:var(--ink);margin:18px 0 0;opacity:.75}
   @media (min-width:520px){
     h1{font-size:44px}
     .book{padding:24px 24px 20px 30px}
@@ -80,7 +76,34 @@
     <div class="rule"></div>
   </header>
 
-  <main id="books"></main>
+  <main>
+
+    <!-- TO ADD A NEW BOOK: copy one whole <article class="book"> block below,
+         put it at the top of this list, and change the text, the colour,
+         and the 10-character ASIN in the link (the two /dp/ links). -->
+
+    <article class="book" style="--spine:#8a6a3f">
+      <span class="format">Paperback</span>
+      <h2 class="title">The Proof Page</h2>
+      <p class="tagline">A 90-Day Manifestation Journal</p>
+      <a class="btn" href="https://www.amazon.com/dp/B0HY25TJ86" data-asin="B0HY25TJ86" rel="noopener">Buy on Amazon</a>
+    </article>
+
+    <article class="book" style="--spine:#2f6b5f">
+      <span class="format">Paperback</span>
+      <h2 class="title">The Day, Twice</h2>
+      <p class="tagline">A Morning and Evening Journal</p>
+      <a class="btn" href="https://www.amazon.com/dp/B0HY3DWRN9" data-asin="B0HY3DWRN9" rel="noopener">Buy on Amazon</a>
+    </article>
+
+    <article class="book" style="--spine:#1f3b73">
+      <span class="format">Kindle eBook</span>
+      <h2 class="title">Trade Smart, Not Alone</h2>
+      <p class="tagline">Using the market's own tools instead of trading against it alone</p>
+      <a class="btn" href="https://www.amazon.com/dp/B0HNCB1QSB" data-asin="B0HNCB1QSB" rel="noopener">Buy on Amazon</a>
+    </article>
+
+  </main>
 
   <footer>
     <p class="note">Buttons open Amazon — amazon.in in India, amazon.com elsewhere.</p>
@@ -89,59 +112,20 @@
 </div>
 
 <script>
-/* ------------------------------------------------------------------
-   TO ADD A NEW BOOK: copy one { ... } line below, change the values.
-   Order in the list is the order on the page (newest first).
-   asin = the 10-character Amazon ASIN from the KDP Bookshelf.
-   spine = the little colour strip on the card.
-   ------------------------------------------------------------------ */
-const BOOKS = [
-  {
-    title: "The Proof Page",
-    tagline: "A 90-Day Manifestation Journal",
-    format: "Paperback",
-    asin: "B0HY25TJ86",
-    spine: "#8a6a3f"
-  },
-  {
-    title: "The Day, Twice",
-    tagline: "A Morning and Evening Journal",
-    format: "Paperback",
-    asin: "B0HY3DWRN9",
-    spine: "#2f6b5f"
-  },
-  {
-    title: "Trade Smart, Not Alone",
-    tagline: "How to use the market's own tools instead of trading against it alone",
-    format: "Kindle eBook",
-    asin: "B0HNCB1QSB",
-    spine: "#1f3b73"
+/* Visitors in India get amazon.in; everyone else amazon.com. */
+(function(){
+  var inIndia = false;
+  try{
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    inIndia = /Asia\/(Kolkata|Calcutta)/i.test(tz) || /-IN$/i.test(lang);
+  }catch(e){}
+  if(!inIndia) return;
+  var links = document.querySelectorAll("a.btn[data-asin]");
+  for(var i=0;i<links.length;i++){
+    links[i].href = "https://www.amazon.in/dp/" + links[i].getAttribute("data-asin");
   }
-];
-
-/* India visitors get amazon.in, everyone else amazon.com. */
-const inIndia = (() => {
-  try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    const lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-    return /Asia\/(Kolkata|Calcutta)/i.test(tz) || /-IN$/i.test(lang);
-  } catch (e) { return false; }
 })();
-const domain = inIndia ? "www.amazon.in" : "www.amazon.com";
-
-function esc(s){
-  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-}
-
-document.getElementById("books").innerHTML = BOOKS.map(function(b){
-  const url = "https://" + domain + "/dp/" + encodeURIComponent(b.asin);
-  return '<article class="book" style="--spine:' + esc(b.spine || "#1f3b73") + '">' +
-    '<span class="format">' + esc(b.format) + '</span>' +
-    '<h2 class="title">' + esc(b.title) + '</h2>' +
-    (b.tagline ? '<p class="tagline">' + esc(b.tagline) + '</p>' : '') +
-    '<a class="btn" href="' + url + '" rel="noopener">Buy on Amazon</a>' +
-  '</article>';
-}).join("");
 </script>
 </body>
 </html>
